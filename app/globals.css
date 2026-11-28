@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Reps is LIGHT THEME ONLY.
+ * shadcn components ship `dark:` classes. Tailwind v4's default `dark` variant
+ * follows the OS (prefers-color-scheme), so we pin it to a `.dark` class that
+ * we never set. Net effect: `dark:` utilities never apply.
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens.
+ * Tailwind v4 has no tailwind.config.js by default: this @theme block IS the
+ * Tailwind config. Every colour maps to a CSS variable in :root below, so
+ * components use `bg-primary`, `text-muted-foreground`, `bg-brand-soft` etc.
+ * Never hardcode hex/oklch values in components.
+ */
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand (the single accent: deep teal) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+
+  /* shadcn semantic tokens */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status (used sparingly, e.g. streak flame, score deltas) */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Charts: shades of the one accent, so data viz stays on-brand */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius: --radius is the base; rounded-xl is the default card radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Soft elevation */
+  --shadow-card: 0 1px 2px 0 oklch(0.2 0.02 200 / 0.04), 0 1px 3px 0 oklch(0.2 0.02 200 / 0.04);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Surfaces: white cards on a barely-grey page */
+  --background: oklch(0.985 0.002 197);
+  --surface: oklch(1 0 0);
+  --foreground: oklch(0.21 0.015 220);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.015 220);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.015 220);
+
+  /* Brand: deep teal */
+  --brand: oklch(0.47 0.085 192);
+  --brand-foreground: oklch(0.99 0.005 190);
+  --brand-soft: oklch(0.96 0.025 188);
+  --brand-soft-foreground: oklch(0.38 0.07 194);
+
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.965 0.004 210);
+  --secondary-foreground: oklch(0.27 0.015 220);
+  --muted: oklch(0.965 0.004 210);
+  --muted-foreground: oklch(0.52 0.014 220);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand-soft-foreground);
+  --destructive: oklch(0.58 0.2 27);
+  --border: oklch(0.925 0.005 210);
+  --input: oklch(0.91 0.006 210);
+  --ring: oklch(0.47 0.085 192 / 0.45);
+
+  --success: oklch(0.6 0.13 155);
+  --warning: oklch(0.72 0.15 65);
+
+  --chart-1: oklch(0.47 0.085 192);
+  --chart-2: oklch(0.58 0.08 190);
+  --chart-3: oklch(0.7 0.065 188);
+  --chart-4: oklch(0.81 0.045 186);
+  --chart-5: oklch(0.9 0.03 185);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.27 0.015 220);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand-soft-foreground);
+  --sidebar-border: oklch(0.925 0.005 210);
+  --sidebar-ring: oklch(0.47 0.085 192 / 0.45);
+}
+
+/* "/" before the repo resolves: landing for new visitors, skeleton for returning ones. */
+html[data-entered] .landing-for-new,
+html:not([data-entered]) .skeleton-for-returning {
+  display: none;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
