@@ -131,6 +131,16 @@ http
         res.writeHead(400).end();
         return;
       }
+      // Mirror Anthropic's OpenAI-compatible endpoint: current Claude models 400 on temperature < 1.
+      if (
+        String(j.model).startsWith("claude-") &&
+        typeof j.temperature === "number" &&
+        j.temperature < 1
+      ) {
+        res.writeHead(400, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: { message: "temperature below 1 is not supported" } }));
+        return;
+      }
       const msgs = j.messages ?? [];
       const system = msgs
         .filter((m) => m.role === "system")

@@ -1,6 +1,6 @@
 import { streamText } from "ai";
 
-import { getModel, isMockMode } from "@/lib/ai/client";
+import { callSettings, getModel, isMockMode } from "@/lib/ai/client";
 import { mockAnswer } from "@/lib/ai/heuristics/answer";
 import { loadPrompt } from "@/lib/ai/prompts";
 import { logAgentCall } from "@/lib/ai/run-agent";
@@ -61,14 +61,19 @@ export function streamAnswer(ask: string): Response {
     meta.model = modelId;
     meta.calls = 1;
 
+    const settings = callSettings(modelId, {
+      temperature: 0.3,
+      maxOutputTokens: 900,
+      timeoutMs: 45_000,
+    });
     const result = streamText({
       model,
       instructions: prompt.body,
       prompt: wrapUserText("ask", ask),
-      temperature: 0.3,
-      maxOutputTokens: 900,
+      temperature: settings.temperature,
+      maxOutputTokens: settings.maxOutputTokens,
       maxRetries: 1,
-      timeout: { totalMs: 45_000 },
+      timeout: { totalMs: settings.timeoutMs },
       onEnd: ({ usage }) => {
         meta.latencyMs = Math.round(performance.now() - started);
         const inputTokens = usage.inputTokens ?? 0;

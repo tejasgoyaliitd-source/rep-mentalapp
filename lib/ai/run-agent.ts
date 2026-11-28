@@ -1,7 +1,7 @@
 import { generateText, type LanguageModel, type ModelMessage } from "ai";
 import { z } from "zod";
 
-import { getModel, isMockMode } from "@/lib/ai/client";
+import { callSettings, getModel, isMockMode, modelIdOf } from "@/lib/ai/client";
 import { loadPrompt } from "@/lib/ai/prompts";
 import type { AgentMeta, AgentResult, AgentUsage } from "@/types/ai";
 
@@ -155,15 +155,21 @@ export async function generateJson<S extends z.ZodType>(opts: {
   let usage = ZERO_USAGE;
   let problem = "";
 
+  const settings = callSettings(modelIdOf(opts.model), {
+    temperature: opts.temperature ?? 0,
+    maxOutputTokens: opts.maxOutputTokens ?? 400,
+    timeoutMs: opts.timeoutMs ?? 20_000,
+  });
+
   for (let call = 1; call <= 2; call++) {
     const result = await generateText({
       model: opts.model,
       instructions: opts.instructions,
       messages,
-      temperature: opts.temperature ?? 0,
-      maxOutputTokens: opts.maxOutputTokens ?? 400,
+      temperature: settings.temperature,
+      maxOutputTokens: settings.maxOutputTokens,
       maxRetries: 1, // network-level retry; JSON repair is handled here
-      timeout: { totalMs: opts.timeoutMs ?? 20_000 },
+      timeout: { totalMs: settings.timeoutMs },
     });
     usage = addUsage(usage, result.usage);
 

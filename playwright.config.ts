@@ -42,8 +42,9 @@ export default defineConfig({
             // Real agent code path, pointed at the fake OpenAI-compatible server.
             LLM_API_KEY: "fake-key",
             LLM_BASE_URL: "http://127.0.0.1:8799/v1",
-            LLM_MODEL_SMALL: "fake-small",
-            LLM_MODEL_LARGE: "fake-large",
+            // E2E_MODEL=claude-haiku-5-5 exercises the Claude call settings (no temperature).
+            LLM_MODEL_SMALL: process.env.E2E_MODEL ?? "fake-small",
+            LLM_MODEL_LARGE: process.env.E2E_MODEL ?? "fake-large",
             EMBEDDINGS_API_KEY: "",
             NEXT_PUBLIC_POSTHOG_KEY: "",
           }
